@@ -32,6 +32,7 @@
     "CHANGELOG.md",
     "LICENSE",
     "SECURITY.md",
+    "docs/assets/*",
     "THIRD_PARTY_NOTICES.md"
   ],
   "keywords": [
