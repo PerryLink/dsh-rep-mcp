@@ -1,13 +1,22 @@
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-rep-mcp-hero-zh-dark.webp">
+  <img src="docs/assets/dsh-rep-mcp-hero-zh-light.webp" width="100%" alt="dsh-rep-mcp 配图：一份已密封的 REP v1 记录经 stdio MCP 校验——manifest 密封复算为 ok，文件哈希 6163d00e…，未给 objectsDir 时 424 字节快照如实标为 not_checked；右侧列出三条 claim 的判定 verified / insufficient / disproven">
+</picture>
+
 # dsh-rep-mcp
 
-**面向 REP v1 记录的 stdio MCP 服务器：校验密封、检查 claim、列出已密封报告。**
+**任何 MCP 客户端都能核验一份已密封的 REP 记录 —— 不用开 harness。**
 
-*任何 MCP 客户端都能在没有完整 harness 的情况下检查 `.rep.json` —— 复用 `dsh-rep-verify` CLI 同一个 `verifyRecordFile`，暴露为三个只读工具。*
+*`rep_verify` 复算 manifest 密封与文件哈希，`rep_inspect` 列出每条 claim 的判定，`rep_list` 扫描目录：三个只读工具，走 stdio 上的换行分隔 JSON-RPC。不联网、无写入路径、不依赖 DSH 运行时。*
+
+[English](README.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24.9-brightgreen.svg)]()
 
-[English](README.md) · 简体中文
+</div>
 
 ---
 
@@ -20,6 +29,14 @@
 | `rep_list` | `dir`（默认 `.`） | `*.rep.json` 列表（上限 200）及 id/计数 |
 
 三个工具全部只读：不联网、不写盘。
+
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-rep-mcp-flow-v5-dark.svg">
+  <img src="docs/assets/dsh-rep-mcp-flow-v5-light.svg" width="100%" alt="dsh-rep-mcp 结构图：换行分隔的 JSON-RPC 请求经 stdio 到达，tools/call 分派给与 dsh-rep-verify CLI 相同的 verifyRecordFile，复算 manifest 密封、文件与对象哈希、锚点引文，返回 ok 与 issues[]；rep_inspect 与 rep_list 同样只读">
+</picture>
+
+*结构：传输 → 校验 → 报告；`ok` 与 `issues[]` 是结果，未提供 `objectsDir` 时快照字节标为 `not_checked`。图内只有工具名与字段名，五语共用同一张结构图。*
 
 ## 运行
 
@@ -67,6 +84,11 @@ DSH 的 MCP 面板接受任意 stdio server：
 - **不是 DSH 插件行。** 它是标准 MCP server，通过 MCP 面板接入。
 
 ## 开发
+
+![dsh-rep-mcp 自检：干净构建后，vitest 校验仓库内的已密封 fixture 与 stdio 循环，包检查确认三个只读工具](docs/assets/dsh-rep-mcp-demo.gif)
+
+*动图是仓库自身的门禁：`pnpm install --ignore-scripts && pnpm run build` 之后运行 `pnpm test --reporter=verbose` 与 `pnpm run verify:package`（2026-11-21 复跑）。密封测试把 `test/fixtures/valid-sealed.rep.json` 送进 MCP server 对外暴露的同一个 handler。*
+
 
 ```sh
 pnpm install
