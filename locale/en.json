@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "REP MCP Server",
+    "description": "A stdio MCP server for REP v1 records: verify the seal, inspect claims and list sealed reports — read-only, no network, no DSH runtime required."
+  }
+}

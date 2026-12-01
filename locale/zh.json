@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "REP MCP 服务",
+    "description": "REP v1 记录的 stdio MCP 服务：校验封印、检查断言、列出已封存报告；只读、无网络、不依赖 DSH 运行时。"
+  }
+}
