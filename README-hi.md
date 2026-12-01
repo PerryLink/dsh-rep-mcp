@@ -11,7 +11,7 @@
 
 *`rep_verify` manifest सील और फ़ाइल का हैश दोबारा निकालता है, `rep_inspect` हर claim का निर्णय सूचीबद्ध करता है, और `rep_list` एक डायरेक्टरी स्कैन करता है: stdio पर newline-delimited JSON-RPC के ज़रिए तीन read-only टूल। कोई नेटवर्क नहीं, कोई write path नहीं, DSH runtime की ज़रूरत नहीं।*
 
-[English](README.md) · [简体中文](README-zh.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
+[English](README.md) · [简体中文](README.zh.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24.9-brightgreen.svg)]()

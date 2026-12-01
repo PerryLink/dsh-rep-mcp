@@ -10,7 +10,7 @@ const fail = message => {
   process.exit(1)
 }
 
-for (const file of ['lib/index.js', 'lib/index.d.ts', 'lib/bin.js', 'README.md', 'README-zh.md', 'CHANGELOG.md', 'LICENSE']) {
+for (const file of ['lib/index.js', 'lib/index.d.ts', 'lib/bin.js', 'README.md', 'README.zh.md', 'CHANGELOG.md', 'LICENSE']) {
   if (!existsSync(path.join(root, file))) fail(`missing ${file} (run pnpm run build)`)
 }
 if (pkg.bin?.['dsh-rep-mcp'] !== './lib/bin.js') fail('package.json#bin must point at ./lib/bin.js')
