@@ -4,6 +4,8 @@
 
 *任何 MCP 客户端都能在没有完整 harness 的情况下检查 `.rep.json` —— 复用 `dsh-rep-verify` CLI 同一个 `verifyRecordFile`，暴露为三个只读工具。*
 
+最近一次核验：DeepSeek Harness `dsh-v0.2.3-alpha.4`（2026-12-05）。
+
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24.9-brightgreen.svg)]()
 
