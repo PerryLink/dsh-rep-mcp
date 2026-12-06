@@ -1,8 +1,17 @@
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-rep-mcp-hero-en-dark.webp">
+  <img src="docs/assets/dsh-rep-mcp-hero-en-light.webp" width="100%" alt="dsh-rep-mcp: a sealed REP v1 record checked over stdio MCP — the manifest seal recomputes ok, the file hash is 6163d00e…, one 424-byte snapshot is reported not_checked without objectsDir, and the three claim verdicts verified / insufficient / disproven are listed on the right">
+</picture>
+
 # dsh-rep-mcp
 
-**A stdio MCP server for REP v1 records: verify the seal, inspect claims, list sealed reports.**
+**Verify a sealed REP record from any MCP client — without the harness.**
 
-*Any MCP client can now check a `.rep.json` file without running the whole harness — the same `verifyRecordFile` the `dsh-rep-verify` CLI uses, exposed as three read-only tools.*
+*`rep_verify` re-hashes the manifest seal and the file, `rep_inspect` lists every claim verdict, `rep_list` scans a directory: three read-only tools over newline-delimited JSON-RPC on stdio. No network, no write path, no DSH runtime.*
+
+[简体中文](README.zh.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 Last verified on DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
 
@@ -22,6 +31,14 @@ English · [简体中文](README.zh.md)
 | `rep_list` | `dir` (default `.`) | `*.rep.json` files (cap 200) with id/counts |
 
 All three are read-only. There is no network access and no write path.
+
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-rep-mcp-flow-v5-dark.svg">
+  <img src="docs/assets/dsh-rep-mcp-flow-v5-light.svg" width="100%" alt="dsh-rep-mcp structure: a newline-delimited JSON-RPC request arrives over stdio, tools/call dispatches to the same verifyRecordFile the dsh-rep-verify CLI uses, which recomputes the manifest seal plus file and object hashes and anchor quotes, and returns ok and issues[]; rep_inspect and rep_list are read-only too">
+</picture>
+
+*Structure: transport → verify → report; `ok` and `issues[]` are the result, and snapshot bytes are `not_checked` unless `objectsDir` is supplied. The token labels inside the diagram are the real tool and field names, so the same picture serves all five languages.*
 
 ## Run it
 
@@ -71,6 +88,11 @@ quotes; snapshot bytes are reported as not checked.
 - **No DSH plugin row.** It is a standard MCP server; DSH consumes it through the MCP panel.
 
 ## Development
+
+![dsh-rep-mcp gates: a clean build, then vitest verifying the seal of the committed sealed fixture and the stdio loop, then the package check confirming the three read-only tools](docs/assets/dsh-rep-mcp-demo.gif)
+
+*Animated: the repository's own gate after `pnpm install --ignore-scripts && pnpm run build` — `pnpm test --reporter=verbose` and `pnpm run verify:package` (re-run 2026-11-21). The seal test drives `test/fixtures/valid-sealed.rep.json` through the same handler the MCP server exposes.*
+
 
 ```sh
 pnpm install
