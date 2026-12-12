@@ -11,7 +11,7 @@
 
 *`rep_verify` recalcula o selo do manifesto e o arquivo, `rep_inspect` lista o veredicto de cada claim e `rep_list` varre um diretório: três ferramentas somente leitura sobre JSON-RPC delimitado por linhas em stdio. Sem rede, sem caminho de escrita e sem runtime do DSH.*
 
-Última verificação: DeepSeek Harness `dsh-v0.3.0-alpha.1` (2026-12-12).
+Última verificação: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
 
 [English](README.md) · [简体中文](README.zh.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
