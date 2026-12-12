@@ -13,7 +13,7 @@
 
 [简体中文](README.zh.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
-Last verified on DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
+Last verified on DeepSeek Harness `dsh-v0.3.0-alpha.1` (2026-12-12).
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24.9-brightgreen.svg)]()
@@ -31,7 +31,6 @@ English · [简体中文](README.zh.md)
 | `rep_list` | `dir` (default `.`) | `*.rep.json` files (cap 200) with id/counts |
 
 All three are read-only. There is no network access and no write path.
-
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-rep-mcp-flow-v5-dark.svg">
@@ -92,7 +91,6 @@ quotes; snapshot bytes are reported as not checked.
 ![dsh-rep-mcp gates: a clean build, then vitest verifying the seal of the committed sealed fixture and the stdio loop, then the package check confirming the three read-only tools](docs/assets/dsh-rep-mcp-demo.gif)
 
 *Animated: the repository's own gate after `pnpm install --ignore-scripts && pnpm run build` — `pnpm test --reporter=verbose` and `pnpm run verify:package` (re-run 2026-11-21). The seal test drives `test/fixtures/valid-sealed.rep.json` through the same handler the MCP server exposes.*
-
 
 ```sh
 pnpm install

@@ -11,6 +11,8 @@
 
 *`rep_verify` manifest सील और फ़ाइल का हैश दोबारा निकालता है, `rep_inspect` हर claim का निर्णय सूचीबद्ध करता है, और `rep_list` एक डायरेक्टरी स्कैन करता है: stdio पर newline-delimited JSON-RPC के ज़रिए तीन read-only टूल। कोई नेटवर्क नहीं, कोई write path नहीं, DSH runtime की ज़रूरत नहीं।*
 
+अंतिम सत्यापन: DeepSeek Harness `dsh-v0.3.0-alpha.1` (2026-12-12).
+
 [English](README.md) · [简体中文](README.zh.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
@@ -29,7 +31,6 @@
 | `rep_list` | `dir` (डिफ़ॉल्ट `.`) | `*.rep.json` फ़ाइलें (सीमा 200) id/गणनाओं के साथ |
 
 तीनों read-only हैं। कोई नेटवर्क पहुँच नहीं और कोई write path नहीं।
-
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-rep-mcp-flow-v5-dark.svg">
@@ -88,7 +89,6 @@ DSH का MCP पैनल किसी भी stdio सर्वर को स
 ![dsh-rep-mcp स्व-जाँच: साफ़ build के बाद vitest द्वारा रिपॉज़िटरी में मौजूद सीलबंद fixture की सील और stdio loop का सत्यापन, फिर पैकेज जाँच द्वारा तीन read-only टूल की पुष्टि](docs/assets/dsh-rep-mcp-demo.gif)
 
 *एनिमेटेड: `pnpm install --ignore-scripts && pnpm run build` के बाद रिपॉज़िटरी के अपने gate — `pnpm test --reporter=verbose` और `pnpm run verify:package` (2026-11-21 को दोबारा चलाया गया)। सील परीक्षण `test/fixtures/valid-sealed.rep.json` को उसी handler से गुज़ारता है जो MCP सर्वर उजागर करता है।*
-
 
 ```sh
 pnpm install

@@ -11,6 +11,8 @@
 
 *`rep_verify` recalcula el sello del manifiesto y el archivo, `rep_inspect` enumera el veredicto de cada claim y `rep_list` explora un directorio: tres herramientas de solo lectura sobre JSON-RPC delimitado por líneas en stdio. Sin red, sin ruta de escritura y sin runtime de DSH.*
 
+Última verificación: DeepSeek Harness `dsh-v0.3.0-alpha.1` (2026-12-12).
+
 [English](README.md) · [简体中文](README.zh.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
@@ -29,7 +31,6 @@
 | `rep_list` | `dir` (por defecto `.`) | archivos `*.rep.json` (límite 200) con id/recuentos |
 
 Las tres son de solo lectura. No hay acceso a la red ni ruta de escritura.
-
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-rep-mcp-flow-v5-dark.svg">
@@ -88,7 +89,6 @@ Después pide al agente que ejecute `rep_verify` sobre el informe que acaba de p
 ![dsh-rep-mcp autocomprobación: compilación limpia y después vitest verificando el sello de la fixture sellada incluida en el repositorio y el bucle stdio, y la comprobación del paquete confirmando las tres herramientas de solo lectura](docs/assets/dsh-rep-mcp-demo.gif)
 
 *Animado: las propias puertas del repositorio tras `pnpm install --ignore-scripts && pnpm run build`: `pnpm test --reporter=verbose` y `pnpm run verify:package` (reejecutado el 2026-11-21). La prueba del sello pasa `test/fixtures/valid-sealed.rep.json` por el mismo handler que expone el servidor MCP.*
-
 
 ```sh
 pnpm install
