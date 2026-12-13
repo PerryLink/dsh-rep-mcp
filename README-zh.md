@@ -88,6 +88,8 @@ DSH 的 MCP 面板接受任意 stdio server：
 
 ![dsh-rep-mcp 自检：干净构建后，vitest 校验仓库内的已密封 fixture 与 stdio 循环，包检查确认三个只读工具](docs/assets/dsh-rep-mcp-demo.gif)
 
+*示意渲染（Illustrative mockup）：由真实命令输出渲染的示意帧，不是真实截图。*
+
 *动图是仓库自身的门禁：`pnpm install --ignore-scripts && pnpm run build` 之后运行 `pnpm test --reporter=verbose` 与 `pnpm run verify:package`（2026-11-21 复跑）。密封测试把 `test/fixtures/valid-sealed.rep.json` 送进 MCP server 对外暴露的同一个 handler。*
 
 ```sh

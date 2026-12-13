@@ -88,6 +88,8 @@ Después pide al agente que ejecute `rep_verify` sobre el informe que acaba de p
 
 ![dsh-rep-mcp autocomprobación: compilación limpia y después vitest verificando el sello de la fixture sellada incluida en el repositorio y el bucle stdio, y la comprobación del paquete confirmando las tres herramientas de solo lectura](docs/assets/dsh-rep-mcp-demo.gif)
 
+*Mockup ilustrativo: fotogramas renderizados a partir de la salida real del comando; no es una captura de pantalla.*
+
 *Animado: las propias puertas del repositorio tras `pnpm install --ignore-scripts && pnpm run build`: `pnpm test --reporter=verbose` y `pnpm run verify:package` (reejecutado el 2026-11-21). La prueba del sello pasa `test/fixtures/valid-sealed.rep.json` por el mismo handler que expone el servidor MCP.*
 
 ```sh

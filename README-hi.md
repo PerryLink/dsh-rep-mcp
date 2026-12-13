@@ -88,6 +88,8 @@ DSH का MCP पैनल किसी भी stdio सर्वर को स
 
 ![dsh-rep-mcp स्व-जाँच: साफ़ build के बाद vitest द्वारा रिपॉज़िटरी में मौजूद सीलबंद fixture की सील और stdio loop का सत्यापन, फिर पैकेज जाँच द्वारा तीन read-only टूल की पुष्टि](docs/assets/dsh-rep-mcp-demo.gif)
 
+*इलस्ट्रेटिव मॉकअप — वास्तविक कमांड आउटपुट से रेंडर किए गए फ़्रेम; यह स्क्रीनशॉट नहीं है।*
+
 *एनिमेटेड: `pnpm install --ignore-scripts && pnpm run build` के बाद रिपॉज़िटरी के अपने gate — `pnpm test --reporter=verbose` और `pnpm run verify:package` (2026-11-21 को दोबारा चलाया गया)। सील परीक्षण `test/fixtures/valid-sealed.rep.json` को उसी handler से गुज़ारता है जो MCP सर्वर उजागर करता है।*
 
 ```sh

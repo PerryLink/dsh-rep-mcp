@@ -90,6 +90,8 @@ quotes; snapshot bytes are reported as not checked.
 
 ![dsh-rep-mcp gates: a clean build, then vitest verifying the seal of the committed sealed fixture and the stdio loop, then the package check confirming the three read-only tools](docs/assets/dsh-rep-mcp-demo.gif)
 
+*Illustrative mockup — frames rendered from the real command output; not a screenshot.*
+
 *Animated: the repository's own gate after `pnpm install --ignore-scripts && pnpm run build` — `pnpm test --reporter=verbose` and `pnpm run verify:package` (re-run 2026-11-21). The seal test drives `test/fixtures/valid-sealed.rep.json` through the same handler the MCP server exposes.*
 
 ```sh
