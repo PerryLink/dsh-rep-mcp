@@ -7,6 +7,8 @@
 
 # dsh-rep-mcp
 
+当前版本 `0.1.7`。
+
 **任何 MCP 客户端都能核验一份已密封的 REP 记录 —— 不用开 harness。**
 
 *`rep_verify` 复算 manifest 密封与文件哈希，`rep_inspect` 列出每条 claim 的判定，`rep_list` 扫描目录：三个只读工具，走 stdio 上的换行分隔 JSON-RPC。不联网、无写入路径、不依赖 DSH 运行时。*
@@ -45,7 +47,7 @@
 # 源码
 node lib/bin.js
 
-# npm（发布后）
+# npm（截至 2026-12-14，npm latest `0.1.0`，滞后于本地 `0.1.7`；GitHub Release `v0.1.7` 已发布）
 npx -y dsh-rep-mcp
 ```
 

@@ -7,6 +7,8 @@
 
 # dsh-rep-mcp
 
+Versão atual `0.1.7`.
+
 **Verifique um registro REP selado a partir de qualquer cliente MCP — sem o harness.**
 
 *`rep_verify` recalcula o selo do manifesto e o arquivo, `rep_inspect` lista o veredicto de cada claim e `rep_list` varre um diretório: três ferramentas somente leitura sobre JSON-RPC delimitado por linhas em stdio. Sem rede, sem caminho de escrita e sem runtime do DSH.*
@@ -45,7 +47,7 @@ As três são somente leitura. Não há acesso à rede nem caminho de escrita.
 # a partir de um checkout
 node lib/bin.js
 
-# ou do npm (após a publicação)
+# ou do npm (npm latest `0.1.0` em 2026-12-14, atrás do `0.1.7` local; GitHub Release `v0.1.7` já publicada)
 npx -y dsh-rep-mcp
 ```
 

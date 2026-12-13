@@ -7,6 +7,8 @@
 
 # dsh-rep-mcp
 
+वर्तमान संस्करण `0.1.7`।
+
 **किसी भी MCP क्लाइंट से सीलबंद REP रिकॉर्ड सत्यापित करें — harness के बिना।**
 
 *`rep_verify` manifest सील और फ़ाइल का हैश दोबारा निकालता है, `rep_inspect` हर claim का निर्णय सूचीबद्ध करता है, और `rep_list` एक डायरेक्टरी स्कैन करता है: stdio पर newline-delimited JSON-RPC के ज़रिए तीन read-only टूल। कोई नेटवर्क नहीं, कोई write path नहीं, DSH runtime की ज़रूरत नहीं।*
@@ -45,7 +47,7 @@
 # किसी checkout से
 node lib/bin.js
 
-# या npm से (प्रकाशन के बाद)
+# या npm से (2026-12-14 तक npm latest `0.1.0`, स्थानीय `0.1.7` से पीछे; GitHub Release `v0.1.7` प्रकाशित)
 npx -y dsh-rep-mcp
 ```
 

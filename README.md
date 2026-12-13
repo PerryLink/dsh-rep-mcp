@@ -7,6 +7,8 @@
 
 # dsh-rep-mcp
 
+Current version `0.1.7`.
+
 **Verify a sealed REP record from any MCP client — without the harness.**
 
 *`rep_verify` re-hashes the manifest seal and the file, `rep_inspect` lists every claim verdict, `rep_list` scans a directory: three read-only tools over newline-delimited JSON-RPC on stdio. No network, no write path, no DSH runtime.*
@@ -45,7 +47,7 @@ All three are read-only. There is no network access and no write path.
 # from a checkout
 node lib/bin.js
 
-# or from npm (after publish)
+# or from npm (npm latest `0.1.0` as of 2026-12-14, behind the local `0.1.7`; GitHub Release `v0.1.7` is published)
 npx -y dsh-rep-mcp
 ```
 

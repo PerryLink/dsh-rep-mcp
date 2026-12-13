@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Docs: refresh the stale npm install note in all five READMEs (npm `latest` is `0.1.0` as of 2026-12-14, behind the local `0.1.7`; the GitHub Release `v0.1.7` is published) and add the "current version" line (`0.1.7`). No code/API change.
+
 ## [0.1.7] - 2026-12-13
 
 ### Fixed
