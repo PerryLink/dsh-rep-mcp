@@ -7,7 +7,7 @@
 
 # dsh-rep-mcp
 
-当前版本 `0.1.7`。
+当前版本 `0.1.8`。
 
 **任何 MCP 客户端都能核验一份已密封的 REP 记录 —— 不用开 harness。**
 
@@ -15,7 +15,7 @@
 
 [English](README.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
-最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.1`（2026-12-12）。
+最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.4`（2026-12-18）。
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24.9-brightgreen.svg)]()
@@ -47,7 +47,7 @@
 # 源码
 node lib/bin.js
 
-# npm（截至 2026-12-14，npm latest `0.1.0`，滞后于本地 `0.1.7`；GitHub Release `v0.1.7` 已发布）
+# npm（截至 2026-12-14，npm latest `0.1.0`，滞后于本地 `0.1.8`；GitHub Release `v0.1.8` 已发布）
 npx -y dsh-rep-mcp
 ```
 
@@ -113,7 +113,7 @@ Apache-2.0，见 [LICENSE](LICENSE)。
 
 ## 兼容性
 
-- DeepSeek Harness：`dsh-v0.3.0-rc.1`（2026-12-13 验证）
+- DeepSeek Harness：`dsh-v0.3.0-rc.4`（2026-12-18 验证）
 - Node 与运行时要求：见 `package.json#engines`
 
 

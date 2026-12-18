@@ -7,13 +7,13 @@
 
 # dsh-rep-mcp
 
-Versão atual `0.1.7`.
+Versão atual `0.1.8`.
 
 **Verifique um registro REP selado a partir de qualquer cliente MCP — sem o harness.**
 
 *`rep_verify` recalcula o selo do manifesto e o arquivo, `rep_inspect` lista o veredicto de cada claim e `rep_list` varre um diretório: três ferramentas somente leitura sobre JSON-RPC delimitado por linhas em stdio. Sem rede, sem caminho de escrita e sem runtime do DSH.*
 
-Última verificação: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+Última verificação: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [English](README.md) · [简体中文](README-zh.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -47,7 +47,7 @@ As três são somente leitura. Não há acesso à rede nem caminho de escrita.
 # a partir de um checkout
 node lib/bin.js
 
-# ou do npm (npm latest `0.1.0` em 2026-12-14, atrás do `0.1.7` local; GitHub Release `v0.1.7` já publicada)
+# ou do npm (npm latest `0.1.0` em 2026-12-14, atrás do `0.1.8` local; GitHub Release `v0.1.8` já publicada)
 npx -y dsh-rep-mcp
 ```
 
@@ -113,7 +113,7 @@ Apache-2.0. Veja [LICENSE](LICENSE).
 
 ## Compatibilidade
 
-- DeepSeek Harness: `dsh-v0.3.0-rc.1` (verificado em 2026-12-13)
+- DeepSeek Harness: `dsh-v0.3.0-rc.4` (verificado em 2026-12-18)
 - Requisitos de Node e runtime: ver `package.json#engines`
 
 

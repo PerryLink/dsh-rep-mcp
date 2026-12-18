@@ -7,13 +7,13 @@
 
 # dsh-rep-mcp
 
-वर्तमान संस्करण `0.1.7`।
+वर्तमान संस्करण `0.1.8`।
 
 **किसी भी MCP क्लाइंट से सीलबंद REP रिकॉर्ड सत्यापित करें — harness के बिना।**
 
 *`rep_verify` manifest सील और फ़ाइल का हैश दोबारा निकालता है, `rep_inspect` हर claim का निर्णय सूचीबद्ध करता है, और `rep_list` एक डायरेक्टरी स्कैन करता है: stdio पर newline-delimited JSON-RPC के ज़रिए तीन read-only टूल। कोई नेटवर्क नहीं, कोई write path नहीं, DSH runtime की ज़रूरत नहीं।*
 
-अंतिम सत्यापन: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+अंतिम सत्यापन: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [English](README.md) · [简体中文](README-zh.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -47,7 +47,7 @@
 # किसी checkout से
 node lib/bin.js
 
-# या npm से (2026-12-14 तक npm latest `0.1.0`, स्थानीय `0.1.7` से पीछे; GitHub Release `v0.1.7` प्रकाशित)
+# या npm से (2026-12-14 तक npm latest `0.1.0`, स्थानीय `0.1.8` से पीछे; GitHub Release `v0.1.8` प्रकाशित)
 npx -y dsh-rep-mcp
 ```
 
@@ -113,7 +113,7 @@ Apache-2.0। देखें [LICENSE](LICENSE)。
 
 ## संगतता
 
-- DeepSeek Harness: `dsh-v0.3.0-rc.1` (2026-12-13 को सत्यापित)
+- DeepSeek Harness: `dsh-v0.3.0-rc.4` (2026-12-18 को सत्यापित)
 - Node और रनटाइम आवश्यकताएँ: `package.json#engines` देखें
 
 

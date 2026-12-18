@@ -7,7 +7,7 @@
 
 # dsh-rep-mcp
 
-Current version `0.1.7`.
+Current version `0.1.8`.
 
 **Verify a sealed REP record from any MCP client — without the harness.**
 
@@ -15,7 +15,7 @@ Current version `0.1.7`.
 
 [简体中文](README-zh.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
-Last verified on DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+Last verified on DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24.9-brightgreen.svg)]()
@@ -47,7 +47,7 @@ All three are read-only. There is no network access and no write path.
 # from a checkout
 node lib/bin.js
 
-# or from npm (npm latest `0.1.0` as of 2026-12-14, behind the local `0.1.7`; GitHub Release `v0.1.7` is published)
+# or from npm (npm latest `0.1.0` as of 2026-12-14, behind the local `0.1.8`; GitHub Release `v0.1.8` is published)
 npx -y dsh-rep-mcp
 ```
 
@@ -116,7 +116,7 @@ Apache-2.0. See [LICENSE](LICENSE).
 
 ## Compatibility
 
-- DeepSeek Harness: `dsh-v0.3.0-rc.1` (verified 2026-12-13)
+- DeepSeek Harness: `dsh-v0.3.0-rc.4` (verified 2026-12-18)
 - Node and runtime requirements: see `package.json#engines`
 
 
