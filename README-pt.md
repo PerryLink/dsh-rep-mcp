@@ -7,7 +7,7 @@
 
 # dsh-rep-mcp
 
-Versão atual `0.1.8`.
+Versão atual `0.1.9`.
 
 **Verifique um registro REP selado a partir de qualquer cliente MCP — sem o harness.**
 
@@ -47,7 +47,7 @@ As três são somente leitura. Não há acesso à rede nem caminho de escrita.
 # a partir de um checkout
 node lib/bin.js
 
-# ou do npm (npm latest `0.1.0` em 2026-12-14, atrás do `0.1.8` local; GitHub Release `v0.1.8` já publicada)
+# ou do npm (npm latest `0.1.0` em 2026-12-14, atrás do `0.1.9` local; GitHub Release `v0.1.9` já publicada)
 npx -y dsh-rep-mcp
 ```
 
