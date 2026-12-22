@@ -11,7 +11,7 @@
 import { readFile, readdir } from 'node:fs/promises'
 import path from 'node:path'
 import { createInterface } from 'node:readline'
-import { verifyRecordFile } from '@perrylink/dsh-research-core'
+import { verifyRecordFile } from 'dsh-research-core'
 import { VERSION } from './version.ts'
 
 /** One JSON-RPC request. */

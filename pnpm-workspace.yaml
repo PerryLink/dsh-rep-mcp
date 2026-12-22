@@ -9,4 +9,7 @@ packages:
 allowBuilds:
   esbuild: true
 
+minimumReleaseAgeExclude:
+  - dsh-research-core@0.1.20
+
 verifyDepsBeforeRun: false

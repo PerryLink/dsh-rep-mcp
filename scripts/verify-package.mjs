@@ -20,7 +20,7 @@ if (!existsSync(path.join(root, 'lib/bin.js'))) fail('lib/bin.js missing')
 if (process.platform !== 'win32' && (statSync(path.join(root, 'lib/bin.js')).mode & 0o111) === 0) {
   fail('lib/bin.js is not executable')
 }
-if (pkg.dependencies?.['@perrylink/dsh-research-core'] === undefined) fail('the REP core dependency is required')
+if (pkg.dependencies?.['dsh-research-core'] === undefined) fail('the REP core dependency is required')
 const bin = readFileSync(path.join(root, 'lib/bin.js'), 'utf8')
 if (!bin.startsWith('#!/usr/bin/env node')) fail('lib/bin.js lost its shebang')
 const server = readFileSync(path.join(root, 'src/server.ts'), 'utf8')

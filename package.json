@@ -1,6 +1,6 @@
 {
   "name": "dsh-rep-mcp",
-  "version": "0.1.9",
+  "version": "0.1.10",
   "description": "MCP server for REP v1 research records: verify seals and snapshot hashes, inspect claims/evidence, and list sealed records over stdio. Works with any MCP client; no DSH runtime required.",
   "author": "PerryLink contributors",
   "license": "Apache-2.0",
@@ -50,7 +50,7 @@
     "dsh": ">=0.3.0-rc.4 <0.4.0-0"
   },
   "dependencies": {
-    "@perrylink/dsh-research-core": "0.1.1"
+    "dsh-research-core": "0.1.20"
   },
   "devDependencies": {
     "@types/node": "^24.13.3",

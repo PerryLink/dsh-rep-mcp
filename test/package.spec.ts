@@ -20,6 +20,6 @@ describe('package contract', () => {
     }
     expect(VERSION).toBe(pkg.version)
     expect(pkg.bin?.['dsh-rep-mcp']).toBe('./lib/bin.js')
-    expect(pkg.dependencies?.['@perrylink/dsh-research-core']).toBeDefined()
+    expect(pkg.dependencies?.['dsh-research-core']).toBeDefined()
   })
 })

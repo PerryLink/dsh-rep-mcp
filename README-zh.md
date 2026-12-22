@@ -7,7 +7,7 @@
 
 # dsh-rep-mcp
 
-当前版本 `0.1.9`。
+当前版本 `0.1.10`。
 
 **任何 MCP 客户端都能核验一份已密封的 REP 记录 —— 不用开 harness。**
 
@@ -47,7 +47,7 @@
 # 源码
 node lib/bin.js
 
-# npm（截至 2026-12-14，npm latest `0.1.0`，滞后于本地 `0.1.9`；GitHub Release `v0.1.9` 已发布）
+# npm（截至 2026-12-14，npm latest `0.1.0`，滞后于本地 `0.1.10`；GitHub Release `v0.1.10` 已发布）
 npx -y dsh-rep-mcp
 ```
 
