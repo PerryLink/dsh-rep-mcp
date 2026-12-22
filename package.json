@@ -1,7 +1,7 @@
 {
   "name": "dsh-rep-mcp",
   "version": "0.1.10",
-  "description": "MCP server for REP v1 research records: verify seals and snapshot hashes, inspect claims/evidence, and list sealed records over stdio. Works with any MCP client; no DSH runtime required.",
+  "description": "Standalone read-only stdio MCP server for REP v1 research records: verifies manifest seals and snapshot hashes, inspects claims and verdicts, and lists sealed records for any MCP client.",
   "author": "PerryLink contributors",
   "license": "Apache-2.0",
   "repository": {
@@ -33,6 +33,8 @@
     "CHANGELOG.md",
     "LICENSE",
     "SECURITY.md",
+    "docs/*.md",
+    "docs/assets/*",
     "THIRD_PARTY_NOTICES.md",
     "locale/*.json",
     "icon.png"
@@ -43,7 +45,8 @@
     "rep",
     "research",
     "evidence",
-    "verification"
+    "verification",
+    "stdio"
   ],
   "engines": {
     "node": ">=24.9.0 <25",

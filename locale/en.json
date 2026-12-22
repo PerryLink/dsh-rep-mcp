@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "REP MCP Server",
-    "description": "A stdio MCP server for REP v1 records: verify the seal, inspect claims and list sealed reports — read-only, no network, no DSH runtime required."
+    "description": "Standalone read-only stdio MCP server for REP v1 research records: verifies manifest seals and snapshot hashes, inspects claim verdicts, and lists sealed records.",
+    "detail": "Exposes three read-only MCP tools (rep_verify, rep_inspect, rep_list) over newline-delimited JSON-RPC stdio so any MCP-compatible client or DSH MCP panel can independently audit REP v1 records."
   }
 }

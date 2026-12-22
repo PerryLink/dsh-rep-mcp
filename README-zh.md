@@ -1,66 +1,29 @@
-<div align="center">
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-rep-mcp-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-rep-mcp/main/docs/assets/dsh-rep-mcp-hero-zh-light.webp" width="100%" alt="dsh-rep-mcp 配图：一份已密封的 REP v1 记录经 stdio MCP 校验——manifest 密封复算为 ok，文件哈希 6163d00e…，未给 objectsDir 时 424 字节快照如实标为 not_checked；右侧列出三条 claim 的判定 verified / insufficient / disproven">
-</picture>
-
 # dsh-rep-mcp
 
-当前版本 `0.1.10`。
+[English](README.md) | 简体中文
 
-**任何 MCP 客户端都能核验一份已密封的 REP 记录 —— 不用开 harness。**
+[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE) [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24.9-brightgreen.svg)](package.json)
 
-*`rep_verify` 复算 manifest 密封与文件哈希，`rep_inspect` 列出每条 claim 的判定，`rep_list` 扫描目录：三个只读工具，走 stdio 上的换行分隔 JSON-RPC。不联网、无写入路径、不依赖 DSH 运行时。*
+<!-- automd:compat -->
+已验证于 DeepSeek Harness `dsh-v0.3.0-rc.4` · Node `>=24.9.0 <25` · 独立 stdio MCP 服务 · 严格只读
+<!-- /automd:compat -->
 
-[English](README.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
+<!-- automd:npm-downloads -->
+> npm 累计下载量：**702**（2026-11-10 至 2026-12-21，[官方 API 核验](https://api.npmjs.org/downloads/point/2026-11-10:2026-12-21/dsh-rep-mcp)；npm 官方口径，含 CI/镜像/爬虫）
+<!-- /automd:npm-downloads -->
 
-最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.4`（2026-12-18）。
+## 简介
 
-[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
-[![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24.9-brightgreen.svg)]()
+`dsh-rep-mcp` 是面向 REP v1 科研证据记录的独立只读 MCP（Model Context Protocol）服务端。它通过换行分隔的 JSON-RPC `stdio` 暴露 `rep_verify`、`rep_inspect` 与 `rep_list` 三个工具，支持任意兼容 MCP 的客户端或 DeepSeek Harness MCP 面板独立核验已封存记录，无需依赖 DSH 运行时。
 
-</div>
+## 快速上手
 
----
-
-## 工具
-
-| 工具 | 输入 | 输出 |
-|---|---|---|
-| `rep_verify` | `path`，可选 `objectsDir` | 密封比对、文件哈希、快照校验、锚点引文校验、问题列表 |
-| `rep_inspect` | `path` | 记录 id、各项计数、manifest 摘要、每条 claim 的 verdict |
-| `rep_list` | `dir`（默认 `.`） | `*.rep.json` 列表（上限 200）及 id/计数 |
-
-三个工具全部只读：不联网、不写盘。
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-rep-mcp-flow-v5-dark.svg">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-rep-mcp/main/docs/assets/dsh-rep-mcp-flow-v5-light.svg" width="100%" alt="dsh-rep-mcp 结构图：换行分隔的 JSON-RPC 请求经 stdio 到达，tools/call 分派给与 dsh-rep-verify CLI 相同的 verifyRecordFile，复算 manifest 密封、文件与对象哈希、锚点引文，返回 ok 与 issues[]；rep_inspect 与 rep_list 同样只读">
-</picture>
-
-*结构：传输 → 校验 → 报告；`ok` 与 `issues[]` 是结果，未提供 `objectsDir` 时快照字节标为 `not_checked`。图内只有工具名与字段名，五语共用同一张结构图。*
-
-## 运行
-
-```sh
-# 源码
-node lib/bin.js
-
-# npm（截至 2026-12-14，npm latest `0.1.0`，滞后于本地 `0.1.10`；GitHub Release `v0.1.10` 已发布）
-npx -y dsh-rep-mcp
-```
-
-传输为 MCP over stdio：一行一条 JSON-RPC 消息。
-
-## 在 DSH 里使用
-
-DSH 的 MCP 面板接受任意 stdio server：
+可通过 `npx` 直接运行或在 MCP 客户端配置中注册：
 
 ```json
 {
   "mcpServers": {
-    "rep": {
+    "dsh-rep": {
       "command": "npx",
       "args": ["-y", "dsh-rep-mcp"]
     }
@@ -68,160 +31,65 @@ DSH 的 MCP 面板接受任意 stdio server：
 }
 ```
 
-然后让 agent 对刚生成的报告调用 `rep_verify`。同一个 server 也能用在任何其它 MCP 客户端里。
+连接后，可调用 `rep_list` 扫描 `.research-rep/records` 目录、调用 `rep_inspect` 查看断言结论，并调用 `rep_verify` 重新计算清单封印与文件哈希。
 
-## 示例
+## 核心能力
 
-```json
-{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}
-{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"rep_verify","arguments":{"path":"report.rep.json","objectsDir":".research-rep/objects"}}}
-```
+- **封印与哈希校验（`rep_verify`）**：复用 `dsh-research-core` 与 `dsh-rep-verify` CLI 相同的 `verifyRecordFile` 引擎，重新计算清单封印与文件 SHA-256 哈希，提供 `objectsDir` 时核验快照对象字节，并校验引用锚点原文。
+- **断言与证据检查（`rep_inspect`）**：返回记录 ID、证据与断言数量、清单摘要及每条断言的结论（`verified`、`insufficient`、`disproven`、`contradicted`）。
+- **目录扫描（`rep_list`）**：扫描目标目录（默认 `.`）中的 `*.rep.json` 文件（上限 200 条）并返回 ID 与统计计数。
 
-不带 `objectsDir` 时仍校验 manifest 密封与锚点引文；快照字节会标为未检查。
+## 工作原理
 
-## 它不做什么
+![dsh-rep-mcp 工作流程图](docs/assets/dsh-rep-mcp-flow-v5-light.svg)
 
-- **不写入、不密封、不修复。** 只校验并报告。
-- **不联网。** 不访问 Crossref/Zotero，无遥测。
-- **不做语义判断。** claim 支持性由 `dsh-claim-check` 负责；这里只报告记录里写了什么。
-- **不是 DSH 插件行。** 它是标准 MCP server，通过 MCP 面板接入。
+客户端通过 `stdio` 发送换行分隔的 JSON-RPC 请求，`tools/call` 分发至 `dsh-research-core` 的 `verifyRecordFile` 及只读检查函数，返回 `{ ok, issues[] }` 或结构化记录摘要；未传入 `objectsDir` 时，快照字节状态标记为 `not_checked`。
 
-## 开发
+## 命令、工具与界面
 
-![dsh-rep-mcp 自检：干净构建后，vitest 校验仓库内的已密封 fixture 与 stdio 循环，包检查确认三个只读工具](https://raw.githubusercontent.com/PerryLink/dsh-rep-mcp/main/docs/assets/dsh-rep-mcp-demo.gif)
+- `dsh-rep-mcp`（CLI 可执行命令）— 启动 stdio MCP 服务端（`./lib/bin.js`）。
+- `rep_verify` — 校验清单封印、文件哈希、锚点引文及可选 `objectsDir` 快照。
+- `rep_inspect` — 输出记录元数据摘要及全部断言结论。
+- `rep_list` — 列出目录下最多 200 个 `*.rep.json` 封存记录。
 
-*示意渲染（Illustrative mockup）：由真实命令输出渲染的示意帧，不是真实截图。*
+## 配置
 
-*动图是仓库自身的门禁：`pnpm install --ignore-scripts && pnpm run build` 之后运行 `pnpm test --reporter=verbose` 与 `pnpm run verify:package`（2026-11-21 复跑）。密封测试把 `test/fixtures/valid-sealed.rep.json` 送进 MCP server 对外暴露的同一个 handler。*
+无需额外配置文件，所有参数（`path`、`objectsDir`、`dir`）按次传入。完整工具参数与客户端接入示例见 [docs/configuration.md](docs/configuration.md)。
 
-```sh
-pnpm install
-pnpm run check:lockfile
-pnpm run typecheck
-pnpm test
-pnpm run build
-pnpm run verify:package
-```
+## 安全边界、权限与已知限制
 
-锁文件按 `pnpm install --lockfile-only` 的原样提交（两段：pnpm 自身的管理文档 + 项目文档），本地 `pnpm install` 不会改写它；`pnpm run check:lockfile` 在它与 `package.json` 不一致或丢失该形式时失败。
-
-测试直接驱动 handler，也覆盖换行分隔的 stdio 循环；fixture 是 `dsh-research-core` 的已密封记录。
-
-## 许可
-
-Apache-2.0，见 [LICENSE](LICENSE)。
+- **严格只读**：零写入路径、零网络访问、零遥测上报。
+- **快照校验范围**：仅在显式提供 `objectsDir` 时核验原始快照字节，否则报告 `not_checked`。
+- **列表上限**：`rep_list` 单次扫描上限为 200 个 `*.rep.json` 文件。
 
 ## 兼容性
 
-- DeepSeek Harness：`dsh-v0.3.0-rc.4`（2026-12-18 验证）
-- Node 与运行时要求：见 `package.json#engines`
+- **Node.js**：`>=24.9.0 <25`（仅 ESM）。
+- **MCP 客户端**：支持所有换行分隔 JSON-RPC stdio 客户端，亦可通过 `dsh-mcp-panel` 接入 DeepSeek Harness（`>=0.3.0-rc.4 <0.4.0-0`）。
+- **运行时依赖**：`dsh-research-core`。
 
+## 扩展与进阶
 
-## 家族与致谢
+- 可在 CI 流水线或外部 IDE 中独立核验由 `dsh-research-pack`、`dsh-research-report` 产出的 `.rep.json` 证据包。
+- 在 DeepSeek Harness 内可搭配 `dsh-mcp-panel` 统一管理本地 MCP 核验服务。
 
-<details>
-<summary>展开全部插件</summary>
+## FAQ
 
-| 插件 | 状态 |
-|---|---|
-| **[dsh-aqua-input-check](https://github.com/PerryLink/dsh-aqua-input-check)** |  |
-| **[dsh-archive-check](https://github.com/PerryLink/dsh-archive-check)** |  |
-| **[dsh-auto-review](https://github.com/PerryLink/dsh-auto-review)** |  |
-| **[dsh-autotier](https://github.com/PerryLink/dsh-autotier)** | 🧊 已冻结 — 见仓库 README |
-| **[dsh-background-agents](https://github.com/PerryLink/dsh-background-agents)** | 🚫 已退役 — 见仓库 README |
-| **[dsh-bid-ca-precheck](https://github.com/PerryLink/dsh-bid-ca-precheck)** |  |
-| **[dsh-bid-qual-check](https://github.com/PerryLink/dsh-bid-qual-check)** |  |
-| **[dsh-budget](https://github.com/PerryLink/dsh-budget)** | 🧊 已冻结 — 见仓库 README |
-| **[dsh-cert-mcp](https://github.com/PerryLink/dsh-cert-mcp)** | 🧊 已冻结 — 见仓库 README |
-| **[dsh-check-pack](https://github.com/PerryLink/dsh-check-pack)** |  |
-| **[dsh-checkpoint-rewind](https://github.com/PerryLink/dsh-checkpoint-rewind)** |  |
-| **[dsh-claude-move](https://github.com/PerryLink/dsh-claude-move)** | 🧊 已冻结 — 见仓库 README |
-| **[dsh-click](https://github.com/PerryLink/dsh-click)** |  |
-| **[dsh-clinic](https://github.com/PerryLink/dsh-clinic)** |  |
-| **[dsh-codemod](https://github.com/PerryLink/dsh-codemod)** |  |
-| **[dsh-community-bench](https://github.com/PerryLink/dsh-community-bench)** | 🧊 已冻结 — 见仓库 README |
-| **[dsh-composer-history](https://github.com/PerryLink/dsh-composer-history)** |  |
-| **[dsh-contract-stance](https://github.com/PerryLink/dsh-contract-stance)** |  |
-| **[dsh-customs-doc-check](https://github.com/PerryLink/dsh-customs-doc-check)** |  |
-| **[dsh-data-quality](https://github.com/PerryLink/dsh-data-quality)** | 🧊 已冻结 — 见仓库 README |
-| **[dsh-defend](https://github.com/PerryLink/dsh-defend)** | 🧊 已冻结 — 见仓库 README |
-| **[dsh-demurrage-ledger](https://github.com/PerryLink/dsh-demurrage-ledger)** |  |
-| **[dsh-dida](https://github.com/PerryLink/dsh-dida)** |  |
-| **[dsh-doublecheck](https://github.com/PerryLink/dsh-doublecheck)** |  |
-| **[dsh-draw](https://github.com/PerryLink/dsh-draw)** | 🧊 已冻结 — 见仓库 README |
-| **[dsh-drill-script-check](https://github.com/PerryLink/dsh-drill-script-check)** |  |
-| **[dsh-eia-guide-check](https://github.com/PerryLink/dsh-eia-guide-check)** |  |
-| **[dsh-emergency-plan](https://github.com/PerryLink/dsh-emergency-plan)** |  |
-| **[dsh-essay-rubric-check](https://github.com/PerryLink/dsh-essay-rubric-check)** |  |
-| **[dsh-evidence-check](https://github.com/PerryLink/dsh-evidence-check)** |  |
-| **[dsh-export-ctl-check](https://github.com/PerryLink/dsh-export-ctl-check)** |  |
-| **[dsh-fast](https://github.com/PerryLink/dsh-fast)** |  |
-| **[dsh-fmea-table-check](https://github.com/PerryLink/dsh-fmea-table-check)** |  |
-| **[dsh-forecast-penalty](https://github.com/PerryLink/dsh-forecast-penalty)** |  |
-| **[dsh-fund-research](https://github.com/PerryLink/dsh-fund-research)** |  |
-| **[dsh-github-bot](https://github.com/PerryLink/dsh-github-bot)** |  |
-| **[dsh-gongwen-flow-check](https://github.com/PerryLink/dsh-gongwen-flow-check)** |  |
-| **[dsh-gongwen-word-check](https://github.com/PerryLink/dsh-gongwen-word-check)** |  |
-| **[dsh-guard-plan-qc](https://github.com/PerryLink/dsh-guard-plan-qc)** |  |
-| **[dsh-hazchem-check](https://github.com/PerryLink/dsh-hazchem-check)** |  |
-| **[dsh-hazplan-check](https://github.com/PerryLink/dsh-hazplan-check)** |  |
-| **[dsh-hidden-risk-map](https://github.com/PerryLink/dsh-hidden-risk-map)** |  |
-| **[dsh-hs-classify](https://github.com/PerryLink/dsh-hs-classify)** |  |
-| **[dsh-icd-rule-check](https://github.com/PerryLink/dsh-icd-rule-check)** |  |
-| **[dsh-industry-research](https://github.com/PerryLink/dsh-industry-research)** |  |
-| **[dsh-lawcite-adapter](https://github.com/PerryLink/dsh-lawcite-adapter)** |  |
-| **[dsh-laya](https://github.com/PerryLink/dsh-laya)** |  |
-| **[dsh-lc-doc-check](https://github.com/PerryLink/dsh-lc-doc-check)** |  |
-| **[dsh-learning-gap-check](https://github.com/PerryLink/dsh-learning-gap-check)** |  |
-| **[dsh-library](https://github.com/PerryLink/dsh-library)** |  |
-| **[dsh-local-ai](https://github.com/PerryLink/dsh-local-ai)** |  |
-| **[dsh-lsp-actions](https://github.com/PerryLink/dsh-lsp-actions)** |  |
-| **[dsh-mask](https://github.com/PerryLink/dsh-mask)** |  |
-| **[dsh-mcp-panel](https://github.com/PerryLink/dsh-mcp-panel)** |  |
-| **[dsh-medrec-qc](https://github.com/PerryLink/dsh-medrec-qc)** |  |
-| **[dsh-memento](https://github.com/PerryLink/dsh-memento)** | 🧊 已冻结 — 见仓库 README |
-| **[dsh-nsfc-form-check](https://github.com/PerryLink/dsh-nsfc-form-check)** |  |
-| **[dsh-nurse-record-check](https://github.com/PerryLink/dsh-nurse-record-check)** |  |
-| **[dsh-observe](https://github.com/PerryLink/dsh-observe)** |  |
-| **[dsh-origin-rvc-check](https://github.com/PerryLink/dsh-origin-rvc-check)** |  |
-| **[dsh-ota-review-check](https://github.com/PerryLink/dsh-ota-review-check)** |  |
-| **[dsh-output-styles](https://github.com/PerryLink/dsh-output-styles)** |  |
-| **[dsh-paper-doc-adapter](https://github.com/PerryLink/dsh-paper-doc-adapter)** |  |
-| **[dsh-param-repair](https://github.com/PerryLink/dsh-param-repair)** |  |
-| **[dsh-permission-rules](https://github.com/PerryLink/dsh-permission-rules)** |  |
-| **[dsh-permit-report-check](https://github.com/PerryLink/dsh-permit-report-check)** |  |
-| **[dsh-phocinae](https://github.com/PerryLink/dsh-phocinae)** |  |
-| **[dsh-phone-inbox](https://github.com/PerryLink/dsh-phone-inbox)** |  |
-| **[dsh-pipeline-check](https://github.com/PerryLink/dsh-pipeline-check)** |  |
-| **[dsh-pleading-draft](https://github.com/PerryLink/dsh-pleading-draft)** |  |
-| **[dsh-policy-brief-draft](https://github.com/PerryLink/dsh-policy-brief-draft)** |  |
-| **[dsh-power-loss-split](https://github.com/PerryLink/dsh-power-loss-split)** |  |
-| **[dsh-power-ticket-check](https://github.com/PerryLink/dsh-power-ticket-check)** |  |
-| **[dsh-ppap-check](https://github.com/PerryLink/dsh-ppap-check)** |  |
-| **[dsh-primer](https://github.com/PerryLink/dsh-primer)** |  |
-| **[dsh-protest-deadline](https://github.com/PerryLink/dsh-protest-deadline)** |  |
-| **[dsh-railway-window](https://github.com/PerryLink/dsh-railway-window)** |  |
-| **[dsh-reach](https://github.com/PerryLink/dsh-reach)** | 🧊 已冻结 — 见仓库 README |
-| **[dsh-repair-order-qc](https://github.com/PerryLink/dsh-repair-order-qc)** |  |
-| **[dsh-research-report](https://github.com/PerryLink/dsh-research-report)** |  |
-| **[dsh-review-reply-check](https://github.com/PerryLink/dsh-review-reply-check)** |  |
-| **[dsh-rulefile-check](https://github.com/PerryLink/dsh-rulefile-check)** |  |
-| **[dsh-safety-brief-check](https://github.com/PerryLink/dsh-safety-brief-check)** |  |
-| **[dsh-scaffold](https://github.com/PerryLink/dsh-scaffold)** |  |
-| **[dsh-score](https://github.com/PerryLink/dsh-score)** | 🧊 已冻结 — 见仓库 README |
-| **[dsh-security-pack](https://github.com/PerryLink/dsh-security-pack)** |  |
-| **[dsh-session-pin](https://github.com/PerryLink/dsh-session-pin)** | 🚫 已退役 — 见仓库 README |
-| **[dsh-session-sync](https://github.com/PerryLink/dsh-session-sync)** |  |
-| **[dsh-site-log-check](https://github.com/PerryLink/dsh-site-log-check)** |  |
-| **[dsh-soe-decision-check](https://github.com/PerryLink/dsh-soe-decision-check)** |  |
-| **[dsh-soilwater-check](https://github.com/PerryLink/dsh-soilwater-check)** |  |
-| **[dsh-sop-sync-check](https://github.com/PerryLink/dsh-sop-sync-check)** |  |
-| **[dsh-spc-gbt-adapter](https://github.com/PerryLink/dsh-spc-gbt-adapter)** |  |
-| **[dsh-talk](https://github.com/PerryLink/dsh-talk)** |  |
-| **[dsh-team-rooms](https://github.com/PerryLink/dsh-team-rooms)** | 🚫 已退役 — 见仓库 README |
-| **[dsh-tender-extract](https://github.com/PerryLink/dsh-tender-extract)** |  |
-| **[dsh-tender-matrix](https://github.com/PerryLink/dsh-tender-matrix)** |  |
-| **[dsh-test-drive](https://github.com/PerryLink/dsh-test-drive)** |  |
-| **[dsh-warranty-calc](https://github.com/PerryLink/dsh-warranty-calc)** |  |
+- **运行 `dsh-rep-mcp` 需要先安装 DeepSeek Harness 吗？** 不需要，它是独立 Node.js stdio MCP 服务端，仅依赖 `dsh-research-core`。
+- **为什么 `rep_verify` 对快照显示 `not_checked`？** 因为调用时未传入 `objectsDir`；传入 REP 仓库的 `objects/` 目录路径即可执行完整字节校验。
 
-</details>
+## 生态与互操作
+
+属于 PerryLink DeepSeek Harness 插件家族。完整插件目录见 [docs/family.md](docs/family.md)。
+
+## 开发与许可证
+
+```sh
+pnpm run check
+```
+
+基于 [Apache-2.0](LICENSE) 许可发布，安全策略见 [SECURITY.md](SECURITY.md)。
+
+<!-- automd:footer -->
+© PerryLink contributors · Apache-2.0
+<!-- /automd:footer -->
