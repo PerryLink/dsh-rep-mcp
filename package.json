@@ -1,6 +1,6 @@
 {
   "name": "dsh-rep-mcp",
-  "version": "0.1.10",
+  "version": "0.1.11",
   "description": "Standalone read-only stdio MCP server for REP v1 research records: verifies manifest seals and snapshot hashes, inspects claims and verdicts, and lists sealed records for any MCP client.",
   "author": "PerryLink contributors",
   "license": "Apache-2.0",
