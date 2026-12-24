@@ -5,7 +5,7 @@
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE) [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24.9-brightgreen.svg)](package.json)
 
 <!-- automd:compat -->
-已验证于 DeepSeek Harness `dsh-v0.3.0-rc.4` · Node `>=24.9.0 <25` · 独立 stdio MCP 服务 · 严格只读
+已验证于 DeepSeek Harness `dsh-v0.4.0-alpha.1` · Node `>=24.9.0 <25` · 独立 stdio MCP 服务 · 严格只读
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -65,7 +65,7 @@
 ## 兼容性
 
 - **Node.js**：`>=24.9.0 <25`（仅 ESM）。
-- **MCP 客户端**：支持所有换行分隔 JSON-RPC stdio 客户端，亦可通过 `dsh-mcp-panel` 接入 DeepSeek Harness（`>=0.3.0-rc.4 <0.4.0-0`）。
+- **MCP 客户端**：支持所有换行分隔 JSON-RPC stdio 客户端，亦可通过 `dsh-mcp-panel` 接入 DeepSeek Harness（`>=0.4.0-alpha.1 <0.5.0-0`）。
 - **运行时依赖**：`dsh-research-core`。
 
 ## 扩展与进阶

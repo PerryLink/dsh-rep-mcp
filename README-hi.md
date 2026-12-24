@@ -5,7 +5,7 @@
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE) [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24.9-brightgreen.svg)](package.json)
 
 <!-- automd:compat -->
-Verified on DeepSeek Harness `dsh-v0.3.0-rc.4` · Node `>=24.9.0 <25` · Standalone stdio MCP server · Read-only
+Verified on DeepSeek Harness `dsh-v0.4.0-alpha.1` · Node `>=24.9.0 <25` · Standalone stdio MCP server · Read-only
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -65,7 +65,7 @@ Verified on DeepSeek Harness `dsh-v0.3.0-rc.4` · Node `>=24.9.0 <25` · Standal
 ## संगतता
 
 - **Node.js**: `>=24.9.0 <25` (केवल ESM)।
-- **MCP क्लाइंट**: `stdio` पर न्यूलाइन-डीलिमिटेड JSON-RPC का समर्थन करने वाला कोई भी क्लाइंट, जिसमें `dsh-mcp-panel` के माध्यम से DeepSeek Harness (`>=0.3.0-rc.4 <0.4.0-0`) शामिल है।
+- **MCP क्लाइंट**: `stdio` पर न्यूलाइन-डीलिमिटेड JSON-RPC का समर्थन करने वाला कोई भी क्लाइंट, जिसमें `dsh-mcp-panel` के माध्यम से DeepSeek Harness (`>=0.4.0-alpha.1 <0.5.0-0`) शामिल है।
 - **रनटाइम निर्भरता**: `dsh-research-core`।
 
 ## एक्सटेंशन और उन्नत उपयोग
