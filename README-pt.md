@@ -65,7 +65,7 @@ Uma requisição JSON-RPC delimitada por nova linha chega via `stdio`; `tools/ca
 ## Compatibilidade
 
 - **Node.js**: `>=24.9.0 <25` (somente ESM).
-- **Clientes MCP**: Qualquer cliente compatível com JSON-RPC delimitado por nova linha sobre `stdio`, incluindo DeepSeek Harness (`>=0.3.0-rc.4 <0.4.0-0`) via `dsh-mcp-panel`.
+- **Clientes MCP**: Qualquer cliente compatível com JSON-RPC delimitado por nova linha sobre `stdio`, incluindo DeepSeek Harness (`>=0.3.0-rc.4 <0.5.0-0`) via `dsh-mcp-panel`.
 - **Dependência de execução**: `dsh-research-core`.
 
 ## Extensões e uso avançado

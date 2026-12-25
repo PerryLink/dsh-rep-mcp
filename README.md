@@ -65,7 +65,7 @@ A newline-delimited JSON-RPC request arrives over `stdio`; `tools/call` dispatch
 ## Compatibility
 
 - **Node.js**: `>=24.9.0 <25` (ESM only).
-- **MCP clients**: Any client supporting newline-delimited JSON-RPC over `stdio`, including DeepSeek Harness (`>=0.3.0-rc.4 <0.4.0-0`) via `dsh-mcp-panel`.
+- **MCP clients**: Any client supporting newline-delimited JSON-RPC over `stdio`, including DeepSeek Harness (`>=0.3.0-rc.4 <0.5.0-0`) via `dsh-mcp-panel`.
 - **Runtime dependency**: `dsh-research-core`.
 
 ## Extensions & Advanced Usage

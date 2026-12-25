@@ -65,7 +65,7 @@ Una solicitud JSON-RPC delimitada por saltos de línea llega por `stdio`; `tools
 ## Compatibilidad
 
 - **Node.js**: `>=24.9.0 <25` (solo ESM).
-- **Clientes MCP**: Cualquier cliente que admita JSON-RPC delimitado por saltos de línea sobre `stdio`, incluido DeepSeek Harness (`>=0.3.0-rc.4 <0.4.0-0`) mediante `dsh-mcp-panel`.
+- **Clientes MCP**: Cualquier cliente que admita JSON-RPC delimitado por saltos de línea sobre `stdio`, incluido DeepSeek Harness (`>=0.3.0-rc.4 <0.5.0-0`) mediante `dsh-mcp-panel`.
 - **Dependencia de ejecución**: `dsh-research-core`.
 
 ## Extensiones y uso avanzado

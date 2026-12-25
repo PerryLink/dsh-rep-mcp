@@ -65,7 +65,7 @@
 ## 兼容性
 
 - **Node.js**：`>=24.9.0 <25`（仅 ESM）。
-- **MCP 客户端**：支持所有换行分隔 JSON-RPC stdio 客户端，亦可通过 `dsh-mcp-panel` 接入 DeepSeek Harness（`>=0.3.0-rc.4 <0.4.0-0`）。
+- **MCP 客户端**：支持所有换行分隔 JSON-RPC stdio 客户端，亦可通过 `dsh-mcp-panel` 接入 DeepSeek Harness（`>=0.3.0-rc.4 <0.5.0-0`）。
 - **运行时依赖**：`dsh-research-core`。
 
 ## 扩展与进阶
