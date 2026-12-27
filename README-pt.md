@@ -1,11 +1,11 @@
 # dsh-rep-mcp
 
-[English](README.md) | [简体中文](README-zh.md) | Português
+[English](README-en.md) | [简体中文](README-zh.md) | Português
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE) [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24.9-brightgreen.svg)](package.json)
 
 <!-- automd:compat -->
-Verified on DeepSeek Harness `dsh-v0.4.0-rc.1` · Node `>=24.9.0 <25` · Standalone stdio MCP server · Read-only
+Verified on DeepSeek Harness `dsh-v0.4.0-rc.1` · Node `>=24.9.0 <25 || >=26.13.1` · Standalone stdio MCP server · Read-only
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -64,7 +64,7 @@ Uma requisição JSON-RPC delimitada por nova linha chega via `stdio`; `tools/ca
 
 ## Compatibilidade
 
-- **Node.js**: `>=24.9.0 <25` (somente ESM).
+- **Node.js**: `>=24.9.0 <25 || >=26.13.1` (somente ESM).
 - **Clientes MCP**: Qualquer cliente compatível com JSON-RPC delimitado por nova linha sobre `stdio`, incluindo DeepSeek Harness (`>=0.4.0-rc.1 <0.5.0-0`) via `dsh-mcp-panel`.
 - **Dependência de execução**: `dsh-research-core`.
 
