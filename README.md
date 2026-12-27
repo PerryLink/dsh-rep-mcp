@@ -1,16 +1,23 @@
 # dsh-rep-mcp
 
+[简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
+
 English | [简体中文](README-zh.md)
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE) [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24.9-brightgreen.svg)](package.json)
 
 <!-- automd:compat -->
-Verified on DeepSeek Harness `dsh-v0.4.0-alpha.1` · Node `>=24.9.0 <25` · Standalone stdio MCP server · Read-only
+Verified on DeepSeek Harness `dsh-v0.4.0-rc.1` · Node `>=24.9.0 <25` · Standalone stdio MCP server · Read-only
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
 > npm 累计下载量：**702**（2026-11-10 至 2026-12-21，[官方 API 核验](https://api.npmjs.org/downloads/point/2026-11-10:2026-12-21/dsh-rep-mcp)；npm 官方口径，含 CI/镜像/爬虫）
 <!-- /automd:npm-downloads -->
+
+
+### 装完后第一句试试
+
+> 使用 dsh-rep-mcp 对当前工作区执行一次快速检查并输出结构化摘要。
 
 ## Overview
 
@@ -65,7 +72,7 @@ A newline-delimited JSON-RPC request arrives over `stdio`; `tools/call` dispatch
 ## Compatibility
 
 - **Node.js**: `>=24.9.0 <25` (ESM only).
-- **MCP clients**: Any client supporting newline-delimited JSON-RPC over `stdio`, including DeepSeek Harness (`>=0.4.0-alpha.1 <0.5.0-0`) via `dsh-mcp-panel`.
+- **MCP clients**: Any client supporting newline-delimited JSON-RPC over `stdio`, including DeepSeek Harness (`>=0.4.0-rc.1 <0.5.0-0`) via `dsh-mcp-panel`.
 - **Runtime dependency**: `dsh-research-core`.
 
 ## Extensions & Advanced Usage
@@ -93,3 +100,7 @@ Licensed under [Apache-2.0](LICENSE). Security policy in [SECURITY.md](SECURITY.
 <!-- automd:footer -->
 © PerryLink contributors · Apache-2.0
 <!-- /automd:footer -->
+
+### 从 DSH Desktop 市场安装
+
+所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。

@@ -37,7 +37,8 @@
     "docs/assets/*",
     "THIRD_PARTY_NOTICES.md",
     "locale/*.json",
-    "icon.png"
+    "icon.png",
+    "README-en.md"
   ],
   "keywords": [
     "dsh",
@@ -46,7 +47,10 @@
     "research",
     "evidence",
     "verification",
-    "stdio"
+    "stdio",
+    "deepseek-harness",
+    "dsh-plugin",
+    "perrylink"
   ],
   "engines": {
     "node": ">=24.9.0 <25",

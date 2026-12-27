@@ -22,10 +22,26 @@ export interface RpcRequest {
   readonly params?: unknown
 }
 
+/** MCP read-only tool annotations. */
+export interface McpToolAnnotations {
+  readonly readOnlyHint: boolean
+  readonly destructiveHint: boolean
+  readonly idempotentHint: boolean
+  readonly openWorldHint: boolean
+}
+
+const ANNOTATIONS_READ_ONLY: McpToolAnnotations = {
+  readOnlyHint: true,
+  destructiveHint: false,
+  idempotentHint: true,
+  openWorldHint: false,
+}
+
 /** A tool definition. */
 export interface McpTool {
   readonly name: string
   readonly description: string
+  readonly annotations: McpToolAnnotations
   readonly inputSchema: Record<string, unknown>
 }
 
@@ -34,6 +50,7 @@ export const TOOLS: readonly McpTool[] = [
   {
     name: 'rep_verify',
     description: 'Verify a REP v1 record: manifest seal, snapshot hashes and anchor quotes. Read-only.',
+    annotations: ANNOTATIONS_READ_ONLY,
     inputSchema: {
       type: 'object',
       properties: {
@@ -46,6 +63,7 @@ export const TOOLS: readonly McpTool[] = [
   {
     name: 'rep_inspect',
     description: 'Summarize a REP v1 record: ids, counts, claim verdicts and manifest summary. Read-only.',
+    annotations: ANNOTATIONS_READ_ONLY,
     inputSchema: {
       type: 'object',
       properties: { path: { type: 'string', description: 'Path to a .rep.json record.' } },
@@ -55,6 +73,7 @@ export const TOOLS: readonly McpTool[] = [
   {
     name: 'rep_list',
     description: 'List *.rep.json records in one directory (cap 200), newest name order. Read-only.',
+    annotations: ANNOTATIONS_READ_ONLY,
     inputSchema: {
       type: 'object',
       properties: { dir: { type: 'string', description: 'Directory to scan (default ".").' } },
@@ -79,10 +98,11 @@ function countOf(value: unknown): number {
   return Array.isArray(value) ? value.length : 0
 }
 
-async function inspect(file: string): Promise<CallResult> {
+async function inspect(file: string, signal?: AbortSignal): Promise<CallResult> {
+  signal?.throwIfAborted()
   let parsed: unknown
   try {
-    parsed = JSON.parse(await readFile(file, 'utf8'))
+    parsed = JSON.parse(await readFile(file, signal ? { encoding: 'utf8', signal } : 'utf8'))
   } catch (error) {
     return text(`rep_inspect failed: ${error instanceof Error ? error.message : String(error)}`, true)
   }
@@ -122,7 +142,8 @@ async function verify(file: string, objectsDir: string | undefined): Promise<Cal
   return text(JSON.stringify(summary, null, 2), !result.ok)
 }
 
-async function list(dir: string): Promise<CallResult> {
+async function list(dir: string, signal?: AbortSignal): Promise<CallResult> {
+  signal?.throwIfAborted()
   let entries: string[]
   try {
     entries = (await readdir(dir)).filter(name => name.endsWith('.rep.json')).sort()
@@ -132,9 +153,10 @@ async function list(dir: string): Promise<CallResult> {
   const cap = entries.slice(0, 200)
   const items: Array<Record<string, unknown>> = []
   for (const name of cap) {
+    if (signal?.aborted) break
     const file = path.join(dir, name)
     try {
-      const record = objectOf(JSON.parse(await readFile(file, 'utf8')))
+      const record = objectOf(JSON.parse(await readFile(file, signal ? { encoding: 'utf8', signal } : 'utf8')))
       items.push({ file, recordId: record?.recordId ?? null, createdAt: record?.createdAt ?? null, claims: countOf(record?.claims), evidence: countOf(record?.evidence) })
     } catch {
       items.push({ file, error: 'not valid JSON' })
@@ -143,7 +165,8 @@ async function list(dir: string): Promise<CallResult> {
   return text(JSON.stringify({ dir, count: items.length, truncated: entries.length > cap.length, items }, null, 2), false)
 }
 
-async function callTool(name: string, args: Record<string, unknown>): Promise<CallResult> {
+async function callTool(name: string, args: Record<string, unknown>, signal?: AbortSignal): Promise<CallResult> {
+  signal?.throwIfAborted()
   switch (name) {
     case 'rep_verify': {
       const file = args.path
@@ -154,10 +177,10 @@ async function callTool(name: string, args: Record<string, unknown>): Promise<Ca
     case 'rep_inspect': {
       const file = args.path
       if (typeof file !== 'string' || file === '') return text('rep_inspect: path is required', true)
-      return inspect(file)
+      return inspect(file, signal)
     }
     case 'rep_list':
-      return list(typeof args.dir === 'string' && args.dir !== '' ? args.dir : '.')
+      return list(typeof args.dir === 'string' && args.dir !== '' ? args.dir : '.', signal)
     default:
       return text(`unknown tool: ${name}`, true)
   }
@@ -166,9 +189,13 @@ async function callTool(name: string, args: Record<string, unknown>): Promise<Ca
 /**
  * Handle one JSON-RPC message.
  * @param message - parsed request/notification.
+ * @param options - optional AbortSignal for cooperative cancellation.
  * @returns the response, or undefined for notifications.
  */
-export async function handleRpc(message: RpcRequest): Promise<object | undefined> {
+export async function handleRpc(
+  message: RpcRequest,
+  options?: { signal?: AbortSignal },
+): Promise<object | undefined> {
   const id = message.id ?? null
   if (message.method.startsWith('notifications/')) return undefined
   switch (message.method) {
@@ -190,7 +217,7 @@ export async function handleRpc(message: RpcRequest): Promise<object | undefined
       const params = objectOf(message.params) ?? {}
       const name = typeof params.name === 'string' ? params.name : ''
       const args = objectOf(params.arguments) ?? {}
-      const result = await callTool(name, args)
+      const result = await callTool(name, args, options?.signal)
       return { jsonrpc: '2.0', id, result }
     }
     default:
@@ -199,30 +226,44 @@ export async function handleRpc(message: RpcRequest): Promise<object | undefined
 }
 
 /**
- * Run the stdio loop until EOF.
- * @param options - input/output streams and an error sink.
+ * Run the stdio loop until EOF or signal abort.
+ * @param options - input/output streams, optional AbortSignal, and an error sink.
  */
 export async function runServer(options: {
   input: NodeJS.ReadableStream
   output: NodeJS.WritableStream
+  signal?: AbortSignal
   error?: (message: string) => void
 }): Promise<void> {
   const lines = createInterface({ input: options.input, crlfDelay: Infinity })
-  for await (const line of lines) {
-    if (line.trim() === '') continue
-    let message: RpcRequest
-    try {
-      message = JSON.parse(line) as RpcRequest
-    } catch (error) {
-      options.output.write(`${JSON.stringify({ jsonrpc: '2.0', id: null, error: { code: -32700, message: `parse error: ${(error as Error).message}` } })}\n`)
-      continue
+  const onAbort = (): void => { lines.close() }
+  if (options.signal) {
+    if (options.signal.aborted) {
+      lines.close()
+      return
     }
-    try {
-      const response = await handleRpc(message)
-      if (response !== undefined) options.output.write(`${JSON.stringify(response)}\n`)
-    } catch (error) {
-      const id = message.id ?? null
-      options.output.write(`${JSON.stringify({ jsonrpc: '2.0', id, error: { code: -32603, message: error instanceof Error ? error.message : String(error) } })}\n`)
+    options.signal.addEventListener('abort', onAbort, { once: true })
+  }
+  try {
+    for await (const line of lines) {
+      if (options.signal?.aborted) break
+      if (line.trim() === '') continue
+      let message: RpcRequest
+      try {
+        message = JSON.parse(line) as RpcRequest
+      } catch (error) {
+        options.output.write(`${JSON.stringify({ jsonrpc: '2.0', id: null, error: { code: -32700, message: `parse error: ${(error as Error).message}` } })}\n`)
+        continue
+      }
+      try {
+        const response = await handleRpc(message, options.signal !== undefined ? { signal: options.signal } : {})
+        if (response !== undefined) options.output.write(`${JSON.stringify(response)}\n`)
+      } catch (error) {
+        const id = message.id ?? null
+        options.output.write(`${JSON.stringify({ jsonrpc: '2.0', id, error: { code: -32603, message: error instanceof Error ? error.message : String(error) } })}\n`)
+      }
     }
+  } finally {
+    options.signal?.removeEventListener('abort', onAbort)
   }
 }
