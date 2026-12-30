@@ -58,6 +58,7 @@ export const TOOLS: readonly McpTool[] = [
         objectsDir: { type: 'string', description: 'Optional objects/ directory for snapshot byte verification.' },
       },
       required: ['path'],
+      additionalProperties: false,
     },
   },
   {
@@ -68,6 +69,7 @@ export const TOOLS: readonly McpTool[] = [
       type: 'object',
       properties: { path: { type: 'string', description: 'Path to a .rep.json record.' } },
       required: ['path'],
+      additionalProperties: false,
     },
   },
   {
@@ -77,6 +79,7 @@ export const TOOLS: readonly McpTool[] = [
     inputSchema: {
       type: 'object',
       properties: { dir: { type: 'string', description: 'Directory to scan (default ".").' } },
+      additionalProperties: false,
     },
   },
 ]

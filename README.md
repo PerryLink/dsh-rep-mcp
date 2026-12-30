@@ -1,13 +1,11 @@
 # dsh-rep-mcp
 
-[简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
+English | [简体中文](README-zh.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
-English | [简体中文](README-zh.md)
-
-[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE) [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24.9-brightgreen.svg)](package.json)
+[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE) [![Node](https://img.shields.io/badge/node-%5E24.22.3%20%7C%7C%20%3E%3D26.13.1-339933?style=flat-square&labelColor=2B3245)](package.json)
 
 <!-- automd:compat -->
-Verified on DeepSeek Harness `dsh-v0.4.0-rc.1` · Node `>=24.9.0 <25 || >=26.13.1` · Standalone stdio MCP server · Read-only
+DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0` (adapted for `0.4.1-alpha.1` PTC default mode) · Node `^24.22.3 || >=26.13.1` · Standalone stdio MCP server · Read-only
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -15,9 +13,9 @@ Verified on DeepSeek Harness `dsh-v0.4.0-rc.1` · Node `>=24.9.0 <25 || >=26.13.
 <!-- /automd:npm-downloads -->
 
 
-### 装完后第一句试试
+### Try This First
 
-> 使用 dsh-rep-mcp 对当前工作区执行一次快速检查并输出结构化摘要。
+> Call `rep_list` on `.research-rep/records`, inspect a record with `rep_inspect`, and verify its manifest seal with `rep_verify`.
 
 ## Overview
 
@@ -71,8 +69,8 @@ A newline-delimited JSON-RPC request arrives over `stdio`; `tools/call` dispatch
 
 ## Compatibility
 
-- **Node.js**: `>=24.9.0 <25 || >=26.13.1` (ESM only).
-- **MCP clients**: Any client supporting newline-delimited JSON-RPC over `stdio`, including DeepSeek Harness (`>=0.4.0-rc.1 <0.5.0-0`) via `dsh-mcp-panel`.
+- **Node.js**: `^24.22.3 || >=26.13.1` (ESM only).
+- **MCP clients**: Any client supporting newline-delimited JSON-RPC over `stdio`, including DeepSeek Harness (`>=0.4.0-rc.1 <0.5.0-0`, adapted for `0.4.1-alpha.1` PTC default mode) via `dsh-mcp-panel`.
 - **Runtime dependency**: `dsh-research-core`.
 
 ## Extensions & Advanced Usage
